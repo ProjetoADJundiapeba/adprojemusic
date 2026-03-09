@@ -19,6 +19,14 @@ export default function Matricula() {
     idTombamento: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  const getCleanUrl = () => {
+    const url = import.meta.env.VITE_GOOGLE_SHEETS_URL || "";
+    return url.trim().replace(/^["']|["']$/g, "");
+  };
+  
+  const cleanUrl = getCleanUrl();
+  const isConfigured = !!cleanUrl && !cleanUrl.includes("YOUR_GOOGLE_APPS_SCRIPT") && cleanUrl.startsWith("https://script.google.com");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -30,14 +38,19 @@ export default function Matricula() {
   };
 
   const handleSubmit = async () => {
+    if (!formData.nome || !formData.cpf) {
+      alert('Por favor, preencha pelo menos o nome e o CPF.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       await saveToGoogleSheets('salvar_matricula', formData);
-      alert('Matrícula salva com sucesso na Planilha Google!');
+      alert('✅ Matrícula enviada!\n\nAs informações foram enviadas para a sua Planilha Google. Verifique se os dados apareceram lá.');
       navigate('/');
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      alert('Erro ao salvar matrícula. Verifique o console.');
+      alert('❌ Erro ao enviar: ' + error.message);
     } finally {
       setIsSubmitting(false);
     }
@@ -58,6 +71,18 @@ export default function Matricula() {
       </header>
 
       <main className="flex-1 w-full max-w-2xl mx-auto p-4 space-y-8">
+        {!isConfigured && (
+          <div className="bg-amber-500/10 border border-amber-500/50 rounded-xl p-4 flex gap-3 items-start">
+            <span className="material-symbols-outlined text-amber-500">warning</span>
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-amber-500">Configuração Pendente</p>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                A URL da planilha não foi detectada. Vá em <b>Settings &gt; Environment Variables</b> e adicione <b>VITE_GOOGLE_SHEETS_URL</b> com o link do seu Google Script.
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="space-y-4">
           <div className="flex justify-between items-center px-2">
             <span className="text-sm font-semibold text-primary">Passo 1 de 3</span>

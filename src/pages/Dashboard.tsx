@@ -54,12 +54,12 @@ export default function Dashboard() {
         <h3 className="font-display text-lg font-bold text-slate-100 mt-6 mb-4 px-1">Ações Rápidas</h3>
         <div className="grid grid-cols-2 gap-4">
           {[
-            { icon: 'diversity_3', label: 'Gestão de Turmas', to: '#' },
-            { icon: 'badge', label: 'Corpo Docente', to: '#' },
-            { icon: 'library_music', label: 'Acervo', to: '#' },
+            { icon: 'diversity_3', label: 'Gestão de Turmas', to: '/' },
+            { icon: 'badge', label: 'Corpo Docente', to: '/' },
+            { icon: 'library_music', label: 'Acervo', to: '/' },
             { icon: 'payments', label: 'Financeiro', to: '/financeiro' },
-            { icon: 'analytics', label: 'Relatórios', to: '#' },
-            { icon: 'handshake', label: 'Patrocinadores', to: '#' },
+            { icon: 'analytics', label: 'Relatórios', to: '/' },
+            { icon: 'handshake', label: 'Patrocinadores', to: '/' },
           ].map((action, i) => (
             <Link key={i} to={action.to} className="relative group cursor-pointer overflow-hidden rounded-xl aspect-square border border-white/5 bg-surface-dark flex flex-col items-center justify-center gap-3 p-4">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50"></div>
