@@ -1,0 +1,5 @@
+{
+  "name": "Ritmo Dinâmico",
+  "description": "Sistema de gestão para escola de música com integração ao Google Sheets.",
+  "requestFramePermissions": []
+}
